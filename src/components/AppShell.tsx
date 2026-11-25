@@ -7,7 +7,6 @@ import {
   CalendarClock,
   Layers,
   Menu,
-  PawPrint,
   RefreshCw,
   RotateCcw,
   ShieldCheck,
@@ -18,6 +17,7 @@ import {
   WifiOff,
   X,
 } from "lucide-react";
+import { AnimatePresence, motion } from "framer-motion";
 import { ROLE_META, ROLE_PERMISSIONS, usePawCare } from "@/context/PawCareContext";
 import { NavTab, UserRole } from "@/types/pawcare";
 
@@ -121,15 +121,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-72 lg:fixed lg:inset-y-0 bg-[#142F27] text-white border-r border-white/10 z-30 no-print">
         <div className="px-6 py-5 border-b border-white/10 flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#D97736] flex items-center justify-center shadow-sm shrink-0">
-            <PawPrint className="w-5 h-5 text-white" />
+          <div className="w-11 h-11 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md shrink-0 overflow-hidden ring-2 ring-white/20">
+            <img
+              src="/images/pawcare-logo.jpg"
+              alt="Logo PawCare Pluit"
+              className="w-full h-full object-contain rounded-xl"
+            />
           </div>
           <div className="min-w-0">
-            <h1 className="font-bold text-base tracking-tight leading-tight">
+            <h1 className="font-extrabold text-base tracking-tight leading-tight">
               PawCare Pluit
             </h1>
             <p className="text-[11px] text-emerald-200/80 truncate">
-              Pet Shop & Grooming • Jakarta Utara
+              Pet Shop &amp; Grooming • Jakarta Utara
             </p>
           </div>
         </div>
@@ -237,8 +241,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         {/* Top Header Bar (Mobile + Desktop) */}
         <header className="sticky top-0 z-20 bg-white/90 backdrop-blur-md border-b border-[#E7E2D8] px-4 lg:px-8 py-3 flex items-center justify-between gap-3 no-print">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="lg:hidden w-8 h-8 rounded-lg bg-[#1B4D3E] flex items-center justify-center shrink-0">
-              <PawPrint className="w-4 h-4 text-white" />
+            <div className="lg:hidden w-9 h-9 rounded-xl bg-white border border-[#E7E2D8] p-0.5 flex items-center justify-center shrink-0 overflow-hidden shadow-xs">
+              <img
+                src="/images/pawcare-logo.jpg"
+                alt="Logo PawCare Pluit"
+                className="w-full h-full object-contain rounded-lg"
+              />
             </div>
             <div className="min-w-0">
               <div className="flex items-center gap-2">
@@ -369,30 +377,44 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </nav>
 
       {/* Mobile Slide-Over Drawer */}
-      {mobileMenuOpen && (
-        <div className="lg:hidden fixed inset-0 z-50 flex">
-          <div
-            className="fixed inset-0 bg-black/40 backdrop-blur-xs"
-            onClick={() => setMobileMenuOpen(false)}
-          />
-          <div className="relative ml-auto w-[85%] max-w-xs bg-[#142F27] text-white h-full flex flex-col shadow-2xl">
-            <div className="p-4 border-b border-white/10 flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-lg bg-[#D97736] flex items-center justify-center">
-                  <PawPrint className="w-4 h-4 text-white" />
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <div className="lg:hidden fixed inset-0 z-50 flex">
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              className="fixed inset-0 bg-black/45 backdrop-blur-xs"
+              onClick={() => setMobileMenuOpen(false)}
+            />
+            <motion.div
+              initial={{ x: "100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "100%" }}
+              transition={{ type: "spring", damping: 28, stiffness: 300 }}
+              className="relative ml-auto w-[85%] max-w-xs bg-[#142F27] text-white h-full flex flex-col shadow-2xl"
+            >
+              <div className="p-4 border-b border-white/10 flex items-center justify-between">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-xl bg-white p-0.5 flex items-center justify-center overflow-hidden">
+                    <img
+                      src="/images/pawcare-logo.jpg"
+                      alt="Logo PawCare Pluit"
+                      className="w-full h-full object-contain rounded-lg"
+                    />
+                  </div>
+                  <div>
+                    <div className="font-bold text-sm">PawCare Pluit</div>
+                    <div className="text-[11px] text-emerald-200/70">Menu &amp; Kontrol Akses</div>
+                  </div>
                 </div>
-                <div>
-                  <div className="font-bold text-sm">PawCare Pluit</div>
-                  <div className="text-[11px] text-emerald-200/70">Menu & Kontrol Akses</div>
-                </div>
+                <button
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="p-1.5 rounded-lg hover:bg-white/10"
+                >
+                  <X className="w-5 h-5" />
+                </button>
               </div>
-              <button
-                onClick={() => setMobileMenuOpen(false)}
-                className="p-1.5 rounded-lg hover:bg-white/10"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
 
             <div className="p-4 border-b border-white/10">
               <label className="text-[10px] uppercase tracking-wider text-emerald-200/70 block mb-1.5">
@@ -454,9 +476,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 Reset Data Demo
               </button>
             </div>
+            </motion.div>
           </div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
     </div>
   );
 }
