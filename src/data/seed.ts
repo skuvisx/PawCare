@@ -210,7 +210,7 @@ export const INITIAL_SERVICES: GroomingService[] = [
 export const INITIAL_EMPLOYEES: Employee[] = [
   {
     kode_karyawan: "KRY-01",
-    nama: "Putra & Dylan",
+    nama: "Dharma",
     jabatan: "Pemilik",
     jadwal_shift: "Fleksibel / Evaluasi Harian",
     status_aktif: true,
@@ -692,7 +692,7 @@ export const ZACHMAN_ROWS = [
       what: "Data aktual harian: profil member Ibu Sinta & hewan Mochi (alergi parfum), stok riil Royal Canin & Cat Litter, booking BG-2026-0001, struk TRX-20260820-0142.",
       how: "Operasional nyata berjalan: kasir memproses pembayaran QRIS dalam detik, groomer memperbarui status hewan, pemilik memantau omzet secara langsung.",
       where: "Jaringan operasional aktif: transaksi toko tersinkronisasi ke cloud, pelanggan booking online via HP Android dari rumah, mode offline tetap aman saat WiFi turun.",
-      who: "Organisasi berjalan: Rani (Kasir), Budi & Maya (Groomer), Dedi (Gudang), dan Putra & Dylan (Pemilik) menjalankan tugas sesuai peran masing-masing.",
+      who: "Organisasi berjalan: Rani (Kasir), Budi & Maya (Groomer), Dedi (Gudang), dan Dharma (Pemilik) menjalankan tugas sesuai peran masing-masing.",
       when: "Jadwal berjalan: Shift Pagi (09:00–15:00) & Shift Sore (14:00–20:00), ketepatan waktu grooming sesuai durasi, dan rekap omzet otomatis setiap hari.",
       why: "Working Strategy: pencapaian KPI aktual — pertumbuhan omzet, rasio repeat order member, okupansi slot grooming, dan akurasi stok >= 98%.",
     },
@@ -736,7 +736,7 @@ export const STAKEHOLDER_GRID = [
   {
     kuadran: "Manage Closely",
     sub: "Power Tinggi • Interest Tinggi",
-    pihak: ["Pemilik / Manajer Operasional (Putra & Dylan)"],
+    pihak: ["Pemilik / Manajer Operasional (Dharma)"],
     strategi: "Libatkan dalam setiap keputusan arsitektur, tinjauan KPI, dan persetujuan anggaran.",
     tone: "emerald",
   },

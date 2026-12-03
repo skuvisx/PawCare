@@ -47,7 +47,7 @@ export const ROLE_META: Record<
   UserRole,
   { label: string; userName: string; badge: string }
 > = {
-  pemilik: { label: "Pemilik / Manajer", userName: "Putra & Dylan", badge: "Akses Penuh" },
+  pemilik: { label: "Pemilik / Manajer", userName: "Dharma", badge: "Akses Penuh" },
   kasir: { label: "Kasir / CS", userName: "Rani Wijaya", badge: "POS & Booking" },
   groomer: { label: "Groomer", userName: "Budi Santoso", badge: "Jadwal Grooming" },
   gudang: { label: "Staf Gudang", userName: "Dedi Kurniawan", badge: "Stok & PO" },
